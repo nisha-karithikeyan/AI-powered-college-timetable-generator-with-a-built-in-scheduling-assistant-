@@ -1,0 +1,8 @@
+data/
+tests/
+scripts/
+src/index.ts
+*.md
+.env
+.env.*
+!.env.example

@@ -1,0 +1,69 @@
+# ── dependencies and build output ──
+node_modules/
+dist/
+build/
+coverage/
+.vite/
+*.tsbuildinfo
+
+# ── secrets: never commit these ──
+.env
+.env.*
+!.env.example
+
+# ── local data: real teacher emails, password hashes, messages, photos ──
+SCEDULAR-BACKEND/data/scedular_local_db.json
+SCEDULAR-BACKEND/data/scedular_local_db.json.*
+SCEDULAR-BACKEND/data/*.backup-*
+SCEDULAR-BACKEND/data/*.unreadable-*
+SCEDULAR-BACKEND/data/pdf_source/
+SCEDULAR-BACKEND/data/*.tmp
+SCEDULAR-BACKEND/data/live_state_backup_*.json
+# (tests use the scrubbed sample in SCEDULAR-BACKEND/tests/fixtures/ - that one IS committed)
+
+# ── source documents and extracted text ──
+TT S/
+pdf24_converted/
+pdf24_converted.zip
+pdf_text/
+*.xlsx.bak
+*.png
+*.jpg
+*.jpeg
+*.pdf
+*.py
+# README / documentation screenshots are committed on purpose
+!docs/screenshots/
+!docs/screenshots/*.png
+!docs/screenshots/*.jpg
+!docs/screenshots/*.jpeg
+!SCEDULAR-BACKEND/src/solver_py/department_solver.py
+!SCEDULAR-BACKEND/src/solver_py/diagnostics.py
+!SCEDULAR-BACKEND/src/solver_py/cp_solver.py
+
+# ── editor / assistant / OS files ──
+opencode.json
+.claude/settings.local.json
+.trae/
+.kombai/
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+*.log
+npm-debug.log*
+
+# ── python helper scripts ──
+__pycache__/
+*.pyc
+
+# ── generated timetable/readiness diagnostics ──
+tt-*-real*.txt
+SCEDULAR-BACKEND/scratch/tt_even_overlay.json
+
+# ── Vercel ──
+.vercel/
+
+# ── scratch scripts ──
+scratch/
+

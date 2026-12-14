@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, interactive-widget=resizes-content" />
+    <meta name="theme-color" content="#25143f" />
+    <title>SCEDULAR</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script>try{var s=localStorage.getItem("scedular-session");var f=s?JSON.parse(s)?.user?.facultyId:null;var t=(f?localStorage.getItem("scedular-theme:"+f):null)||localStorage.getItem("scedular-theme")||"ios-liquid";document.documentElement.dataset.theme=t;}catch(e){document.documentElement.dataset.theme="ios-liquid";}</script>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

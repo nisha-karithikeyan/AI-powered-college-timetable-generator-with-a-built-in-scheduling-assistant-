@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Auth Test</title>
+</head>
+<body>
+<div id="status">Setting up auth...</div>
+<script>
+async function setup() {
+  try {
+    const res = await fetch('http://localhost:8090/api/auth/login', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ facultyId: 'FAC-001', password: 'SCEDULAR_AIDS' })
+    });
+    const data = await res.json();
+    if (!data.token) {
+      document.getElementById('status').innerText = 'Login failed: ' + JSON.stringify(data);
+      return;
+    }
+    localStorage.setItem('scedular_session', JSON.stringify({
+      token: data.token,
+      user: data.user
+    }));
+    document.getElementById('status').innerText = 'Logged in! Redirecting to /#/chat...';
+    window.location.href = '/#/chat';
+  } catch (err) {
+    document.getElementById('status').innerText = 'Error: ' + err.message;
+  }
+}
+setup();
+</script>
+</body>
+</html>
